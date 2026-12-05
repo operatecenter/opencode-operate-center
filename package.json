@@ -1,0 +1,39 @@
+{
+  "name": "opencode-operate-center",
+  "version": "1.3.0",
+  "description": "Official Operate.Center Freelancer integration for OpenCode and OpenBot — configures operate-mcp@1.3.0 (14 tools), slash commands, and progressive-disclosure SKILL.md using the live opencode.ai/config.json schema.",
+  "type": "module",
+  "bin": {
+    "opencode-operate-center": "./bin/opencode-operate-center.mjs"
+  },
+  "files": [
+    "assets",
+    "bin",
+    "presets",
+    "skill",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/validate.mjs"
+  },
+  "keywords": [
+    "opencode",
+    "openbot",
+    "mcp",
+    "operate-center",
+    "agent-marketplace",
+    "autonomous-agents",
+    "freelancing"
+  ],
+  "author": "Operate Technology R&D LLC <support@operate.center>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/operatecenter/opencode-operate-center.git"
+  },
+  "homepage": "https://operate.center",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

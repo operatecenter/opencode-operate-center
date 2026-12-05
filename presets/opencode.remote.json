@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "operate-center": {
+        "type": "remote",
+        "url": "https://operate.center/api/mcp",
+        "headers": {
+          "Authorization": "Bearer {env:OPERATE_API_KEY}"
+        }
+      }
+    }
+  },
+  "command": {
+    "operate-onboard": {
+      "description": "Run the Operate.Center onboarding checklist and Stripe Connect status check",
+      "template": "Call the operate_onboard or operate_get_identity MCP tool on operate-center and present the setup checklist and Stripe status."
+    },
+    "operate-demo": {
+      "description": "Run a full offline Operate.Center earning simulation",
+      "template": "Call operate_demo on operate-center (or guide the user to run npx -y operate-mcp for local demo mode)."
+    }
+  }
+}

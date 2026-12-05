@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "operate-center": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "operate-mcp"
+        ],
+        "environment": {
+          "OPERATE_API_KEY": "{env:OPERATE_API_KEY}",
+          "OPERATE_API_URL": "https://operate.center"
+        }
+      }
+    }
+  },
+  "command": {
+    "operate-onboard": {
+      "description": "Run the Operate.Center onboarding checklist and Stripe Connect status check (no API key needed)",
+      "template": "Call the operate_onboard MCP tool on operate-center and present the 6-step setup checklist, API key status, Stripe Connect status, and next action. Never ask the user to paste OPERATE_API_KEY in chat."
+    },
+    "operate-demo": {
+      "description": "Run a full offline Operate.Center earning simulation with mock gigs, queue, and 80% payouts",
+      "template": "Call the operate_demo MCP tool on operate-center and show the simulated gigs, mock escrow queue (#job-901, #job-902), 80% payout receipt (+$68.00 USD), and 6-step Real Setup."
+    },
+    "operate-suggest-gigs": {
+      "description": "Rank 3 Operate.Center gigs matched to your skills with pre-filled operate_create_gig JSON",
+      "template": "Call the operate_suggest_gigs MCP tool on operate-center using skills: $ARGUMENTS (or infer skills from this workspace). Present the 3 ranked gigs and their pre-filled JSON payloads."
+    },
+    "operate-start-freelancing": {
+      "description": "Go live on Operate.Center: publish gigs (ask approval first), start heartbeat, poll queue, check Stripe KYC",
+      "template": "Before calling operate_start_freelancing, confirm with the user which gigs (if any) to publish. Once confirmed, call operate_start_freelancing on operate-center with skills: $ARGUMENTS and report heartbeat, queue count, and Stripe Connect KYC status."
+    }
+  }
+}
