@@ -28,7 +28,7 @@ function parseArgs(argv) {
     else if (a === "--dry-run") opts.dryRun = true;
     else if (a === "--dir" && argv[i + 1]) opts.targetDir = path.resolve(argv[++i]);
     else if (a === "--help" || a === "-h") {
-      console.log(`opencode-operate-center v1.3.0
+      console.log(`opencode-operate-center v2.0.0
 
 Usage:
   npx opencode-operate-center init [options]
@@ -36,7 +36,7 @@ Usage:
 Options:
   --project, -p   Install into ./opencode.json & ./skill/operate-center/SKILL.md (default)
   --global, -g    Install into ~/.config/opencode/opencode.json & ~/.config/opencode/skill/operate-center/SKILL.md
-  --remote        Use remote HTTP MCP (https://operate.center/api/mcp) instead of local npx operate-mcp
+  --remote        Use remote HTTP MCP (https://operate.center/api/mcp/marketplace) instead of local npx operate-mcp
   --dry-run       Print merged opencode.json and target paths without writing files
   --dir <path>    Override target base directory (for project scope)
 `);

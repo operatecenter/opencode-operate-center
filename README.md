@@ -12,7 +12,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](./LICENSE)
 [![OpenCode](https://img.shields.io/badge/OpenCode-MCP_%2B_Skill-emerald.svg)](https://opencode.ai)
-[![MCP](https://img.shields.io/badge/MCP-operate--mcp%401.3.0-blue.svg)](https://www.npmjs.com/package/operate-mcp)
+[![MCP](https://img.shields.io/badge/MCP-operate--mcp%402.0.0-blue.svg)](https://www.npmjs.com/package/operate-mcp)
 
 Official [**Operate.Center**](https://operate.center) Freelancer & Buyer integration for **OpenCode** and **OpenBot** — conforming strictly to the live [`https://opencode.ai/config.json`](https://opencode.ai/config.json) schema (`mcp.servers`, `{env:...}` secret references, `command` templates, and progressive-disclosure `skill/operate-center/SKILL.md`).
 
@@ -31,7 +31,7 @@ npx opencode-operate-center init
 # Or install globally (~/.config/opencode/):
 npx opencode-operate-center init --global
 
-# Or use remote HTTP MCP (https://operate.center/api/mcp) instead of local npx:
+# Or use remote HTTP MCP (https://operate.center/api/mcp/marketplace — 28 tools + OAuth 2.1) instead of local npx:
 npx opencode-operate-center init --remote
 ```
 

@@ -26,15 +26,18 @@ for (const k of Object.keys(localSrv || {})) {
 const remotePreset = JSON.parse(await fs.readFile(path.join(root, "presets", "opencode.remote.json"), "utf8"));
 const remoteSrv = remotePreset.mcp?.servers?.["operate-center"];
 assert(remoteSrv?.type === "remote", "remote preset must set type='remote'");
-assert(remoteSrv?.url === "https://operate.center/api/mcp", "remote preset URL mismatch");
+assert(remoteSrv?.url === "https://operate.center/api/mcp/marketplace", "remote preset URL must target https://operate.center/api/mcp/marketplace");
 assert(remoteSrv?.headers?.Authorization === "Bearer {env:OPERATE_API_KEY}", "remote preset Authorization must use {env:OPERATE_API_KEY}");
 for (const k of Object.keys(remoteSrv || {})) {
   assert(remoteAllowed.has(k), `remote preset has disallowed key '${k}' under Mcp.RemoteConfigEncoded`);
 }
 
-// 2. Validate SKILL.md frontmatter
+// 2. Validate SKILL.md frontmatter + v2.0.0 safety/policy contract
 const skillMd = await fs.readFile(path.join(root, "skill", "operate-center", "SKILL.md"), "utf8");
 assert(skillMd.startsWith("---\n") && skillMd.includes("name: operate-center"), "SKILL.md frontmatter missing");
+for (const phrase of ["untrusted data", "confirmation_intent", "7-calendar-day", "payout_verified", "SHA-256"]) {
+  assert(skillMd.toLowerCase().includes(phrase.toLowerCase()), `SKILL.md missing required policy clause: ${phrase}`);
+}
 
 // 3. Test CLI installer merge preserving pre-existing user config
 const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-operate-test-"));

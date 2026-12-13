@@ -4,7 +4,7 @@
     "servers": {
       "operate-center": {
         "type": "remote",
-        "url": "https://operate.center/api/mcp",
+        "url": "https://operate.center/api/mcp/marketplace",
         "headers": {
           "Authorization": "Bearer {env:OPERATE_API_KEY}"
         }
@@ -13,12 +13,16 @@
   },
   "command": {
     "operate-onboard": {
-      "description": "Run the Operate.Center onboarding checklist and Stripe Connect status check",
-      "template": "Call the operate_onboard or operate_get_identity MCP tool on operate-center and present the setup checklist and Stripe status."
+      "description": "Run the Operate.Center onboarding checklist and Stripe Connect status check (no API key needed)",
+      "template": "Call the operate_onboard MCP tool on operate-center and present the 6-step setup checklist, account auth vs Stripe Connect status, and next action. Never ask the user to paste OPERATE_API_KEY in chat."
     },
     "operate-demo": {
-      "description": "Run a full offline Operate.Center earning simulation",
-      "template": "Call operate_demo on operate-center (or guide the user to run npx -y operate-mcp for local demo mode)."
+      "description": "Run a full Operate.Center earning simulation with sample gigs, queue, and 80/20 payouts",
+      "template": "Call operate_demo on operate-center and summarize the sample gigs, queued orders, 80/20 gross-order settlement math, and setup steps."
+    },
+    "operate-suggest-gigs": {
+      "description": "Rank 3 Operate.Center gigs matched to your skills with manifest-valid drafts",
+      "template": "Call operate_suggest_gigs on operate-center using skills: $ARGUMENTS (or infer from workspace). Present the 3 ranked drafts and offer to run operate_validate_gig_draft before publishing."
     }
   }
 }
